@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Blitz — HTML CSS JS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container" id="app">
+    <header class="header">
+      <h1>Quiz Blitz</h1>
+      <div class="meta">
+        <div id="score">Score: 0</div>
+        <div id="timer">00:20</div>
+      </div>
+    </header>
+
+    <section class="card" id="start-screen">
+      <h2>Ready to test your skills?</h2>
+      <p>Select difficulty and press Start!</p>
+      <div class="controls">
+        <label>
+          <select id="difficulty">
+            <option value="easy">Easy (15s)</option>
+            <option value="medium" selected>Medium (12s)</option>
+            <option value="hard">Hard (8s)</option>
+          </select>
+        </label>
+        <button id="start-btn" class="btn primary">Start Quiz</button>
+      </div>
+      <small class="hint">Use number keys (1–4) to answer. Press Enter to continue.</small>
+    </section>
+
+    <section class="card hidden" id="quiz-screen" aria-live="polite">
+      <div class="progress">
+        <div id="progress-bar"></div>
+      </div>
+      <div class="question-block">
+        <div id="question-number">Question 1 / 10</div>
+        <h2 id="question">Question will appear here</h2>
+        <div id="choices" class="choices"></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="skip-btn" title="Skip question (no penalty)">Skip</button>
+        <button class="btn" id="next-btn" disabled>Next</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-screen">
+      <h2>Quiz Complete!</h2>
+      <p id="final-score">You scored 0 / 0</p>
+      <div class="result-actions">
+        <input id="initials" maxlength="3" placeholder="Your initials (for high score)" />
+        <button class="btn primary" id="save-score">Save Score</button>
+        <button class="btn" id="play-again">Play Again</button>
+      </div>
+      <div class="highscore">
+        <h3>High Score</h3>
+        <div id="highscore">—</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built with ❤️ • Vanilla JavaScript • No frameworks</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
